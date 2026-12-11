@@ -1,0 +1,10 @@
+sources:
+ - name: raw_stg_src
+   database: CS_dbt_db
+   schema: RAW
+   tables:
+     - name: customers
+     - name: products
+     - name: orders
+     - name: order_items
+     - name: payments

@@ -1,0 +1,31 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: "customers master table"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: "products master table"
+    columns:
+      - name: product_id
+        description: "The primary key for product table"
+        data_tests:
+          - unique
+
+  - name: stg_orders
+    description: "Orders transaction table"
+    columns:
+      - name: order_status
+        description: "The primary key for product table"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Completed', 'Returned', 'Cancelled']
+

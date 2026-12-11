@@ -1,0 +1,132 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: customers
+        columns:
+          - name: customer_id
+            data_type: number
+          - name: first_name
+            data_type: varchar
+          - name: last_name
+            data_type: varchar
+          - name: email
+            data_type: varchar
+          - name: signup_date
+            data_type: date
+          - name: city
+            data_type: varchar
+          - name: state
+            data_type: varchar
+
+      - name: order_items
+        columns:
+          - name: order_item_id
+            data_type: number
+          - name: order_id
+            data_type: number
+          - name: product_id
+            data_type: number
+          - name: quantity
+            data_type: number
+          - name: item_price
+            data_type: number
+
+      - name: orders
+        columns:
+          - name: order_id
+            data_type: number
+          - name: customer_id
+            data_type: number
+          - name: order_date
+            data_type: date
+          - name: status
+            data_type: varchar
+
+      - name: payments
+        columns:
+          - name: payment_id
+            data_type: number
+          - name: order_id
+            data_type: number
+          - name: payment_method
+            data_type: varchar
+          - name: amount
+            data_type: number
+          - name: payment_date
+            data_type: date
+
+      - name: products
+        columns:
+          - name: product_id
+            data_type: number
+          - name: product_name
+            data_type: varchar
+          - name: category
+            data_type: varchar
+          - name: price
+            data_type: number
+
+      - name: stg_customer
+        columns:
+          - name: customer_id
+            data_type: number
+          - name: customer_first_name
+            data_type: varchar
+          - name: customer_last_name
+            data_type: varchar
+          - name: customer_email
+            data_type: varchar
+          - name: signup_date
+            data_type: date
+          - name: customer_city
+            data_type: varchar
+          - name: customer_state
+            data_type: varchar
+
+      - name: stg_order_items
+        columns:
+          - name: order_item_id
+            data_type: number
+          - name: order_id
+            data_type: number
+          - name: product_id
+            data_type: number
+          - name: quantity
+            data_type: number
+          - name: item_price
+            data_type: number
+
+      - name: stg_orders
+        columns:
+          - name: order_id
+            data_type: number
+          - name: customer_id
+            data_type: number
+          - name: order_date
+            data_type: date
+
+      - name: stg_payments
+        columns:
+          - name: payment_id
+            data_type: number
+          - name: order_id
+            data_type: number
+          - name: payment_method
+            data_type: varchar
+          - name: amount
+            data_type: number
+          - name: payment_date
+            data_type: date
+
+      - name: stg_products
+        columns:
+          - name: product_id
+            data_type: number
+          - name: product_name
+            data_type: varchar
+          - name: product_category
+            data_type: varchar
+          - name: product_price
+            data_type: number
